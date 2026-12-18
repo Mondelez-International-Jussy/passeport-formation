@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Passeport de Formation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{
+  font-family:Calibri,Arial,sans-serif;
+  color:#3D3D3D;
+  min-height:100%;
+  background:linear-gradient(160deg,#4F2170 0%,#6B3A8A 30%,#f5f0fa 30.1%,#ede7f3 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+  touch-action:manipulation;
+}
+
+/* ══ HEADER ══ */
+.hd{
+  background:linear-gradient(135deg,#4F2170,#6B3A8A);
+  color:#fff;padding:12px 16px;
+  position:sticky;top:0;z-index:10;
+  box-shadow:0 2px 12px rgba(79,33,112,.35);
+}
+.hd-title{text-align:center;padding-bottom:8px}
+.hd-title h1{font-size:1.3em;margin-bottom:2px;letter-spacing:.5px}
+.hd-title p{font-size:.85em;opacity:.85}
+.hd-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid rgba(255,255,255,.15);
+  padding-top:6px;
+}
+.hd-badge{display:none;align-items:center;gap:5px}
+.hd-badge .dot{
+  width:7px;height:7px;border-radius:50%;
+  background:#43a047;box-shadow:0 0 5px rgba(67,160,71,.6);
+}
+.hd-badge span{font-size:.78em;color:rgba(255,255,255,.8)}
+.hd-icons{display:flex;align-items:center;gap:4px}
+.hd-icons button{
+  background:none;border:none;color:rgba(255,255,255,.4);
+  font-size:1.3em;cursor:pointer;padding:6px;
+  transition:color .2s;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+.hd-icons button:active{color:rgba(255,255,255,.8)}
+
+/* ══ CONTENU ══ */
+.ct{
+  max-width:420px;margin:0 auto;padding:12px 14px 30px;
+  min-height:calc(100vh - 90px);display:flex;flex-direction:column;
+}
+button{
+  cursor:pointer;border:none;font-family:inherit;
+  -webkit-tap-highlight-color:transparent;background:none;
+  color:inherit;touch-action:manipulation;
+}
+
+/* ══ VUES ══ */
+.view{display:none;flex-direction:column;min-height:calc(100vh - 120px)}
+#v-home{display:flex}
+#v-home .cards{
+  flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:20px 0;
+}
+.card{
+  display:flex;align-items:center;justify-content:center;
+  background:#fff;border-radius:14px;padding:26px 16px;
+  box-shadow:0 4px 16px rgba(0,0,0,.12),0 1px 4px rgba(0,0,0,.06);
+  border:1px solid rgba(255,255,255,.8);
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.card:active{transform:scale(.95);box-shadow:0 1px 4px rgba(0,0,0,.15);background:rgba(0,0,0,.06)}
+.card h2{font-size:1.3em;text-align:center;letter-spacing:.3px}
+.h-q{color:#b71c1c}.h-s{color:#2e7d32}.h-m{color:#1565c0}
+.page-inner{display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.tool{
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  border-radius:12px;padding:14px 16px;
+  box-shadow:0 1px 6px rgba(79,33,112,.08);
+  border:1px solid rgba(79,33,112,.05);text-align:left;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
+}
+.tool:active{transform:scale(.97);background:rgba(0,0,0,.08);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.tool h2{font-size:1.05em;color:#3D3D3D}
+.tool .sc{font-size:.75em;background:linear-gradient(135deg,#4F2170,#6B3A8A);color:#fff;padding:3px 10px;border-radius:10px;white-space:nowrap}
+.tool .arr{color:#bbb;font-size:1.1em;margin-left:8px}
+.back{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.92);backdrop-filter:blur(6px);
+  color:#4F2170;font-size:.95em;font-weight:600;
+  padding:10px 18px;border-radius:10px;width:fit-content;
+  box-shadow:0 2px 8px rgba(79,33,112,.12);
+  border:1px solid rgba(79,33,112,.1);margin-bottom:10px;
+  transition:transform .15s ease,background .15s ease;
+}
+.back:active{transform:scale(.95);background:rgba(0,0,0,.06)}
+.contact-wrap{flex:1;display:flex;flex-direction:column;justify-content:center;padding:10px 0}
+.contact{
+  background:rgba(255,255,255,.95);backdrop-filter:blur(6px);
+  border-radius:16px;padding:28px 20px;
+  box-shadow:0 4px 20px rgba(79,33,112,.1);
+  border:1px solid rgba(79,33,112,.06);text-align:center;
+}
+.av{
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#4F2170,#6B3A8A);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:1.3em;font-weight:700;margin:0 auto 12px;
+  box-shadow:0 3px 10px rgba(79,33,112,.25);
+}
+.nm{font-size:1.15em;font-weight:700}
+.ph{
+  background:linear-gradient(135deg,#f9f7fc,#ede7f3);
+  border-radius:10px;padding:12px;margin-top:12px;
+  font-size:1.15em;font-weight:700;color:#4F2170;
+}
+.scr{margin-top:10px;font-size:.9em;color:#555}
+.scr b{color:#E18719}
+.tbd{color:#A52323;font-style:italic}
+
+/* ══ MODALS ══ */
+.overlay{
+  display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,.5);z-index:100;
+  justify-content:center;align-items:center;
+}
+.overlay.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;padding:28px 24px;
+  width:90%;max-width:360px;
+  box-shadow:0 8px 32px rgba(0,0,0,.2);text-align:center;
+}
+.modal h2{color:#4F2170;font-size:1.2em;margin-bottom:16px}
+.modal label{display:block;text-align:left;font-size:.85em;color:#666;margin-bottom:4px;margin-top:6px}
+.modal input,.modal select{
+  width:100%;padding:12px 14px;margin-bottom:8px;
+  border:2px solid #e0d6e8;border-radius:10px;
+  font-size:1em;font-family:inherit;outline:none;
+  background:#fff;color:#3D3D3D;
+}
+.modal input:focus,.modal select:focus{border-color:#4F2170}
+.modal .err{color:#A52323;font-size:.85em;margin-bottom:8px;display:none}
+.modal .welcome{font-size:.95em;color:#4F2170;font-weight:600;margin-bottom:12px}
+.btn-main{
+  width:100%;padding:12px;border-radius:10px;
+  background:linear-gradient(135deg,#4F2170,#6B3A8A);
+  color:#fff;font-size:1em;font-weight:600;
+  border:none;cursor:pointer;margin-top:6px;
+}
+.btn-main:active{transform:scale(.97)}
+.btn-cancel{
+  width:100%;padding:10px;border-radius:10px;
+  background:none;color:#888;font-size:.9em;
+  border:none;cursor:pointer;margin-top:8px;
+}
+.btn-reset{
+  width:100%;padding:10px;border-radius:10px;
+  background:rgba(165,35,35,.08);color:#A52323;
+  font-size:.85em;font-weight:600;
+  border:none;cursor:pointer;margin-top:8px;
+}
+
+/* ══ TRIO ══ */
+.trio-card{
+  background:rgba(255,255,255,.95);border-radius:14px;padding:18px 16px;
+  margin-bottom:10px;box-shadow:0 2px 10px rgba(79,33,112,.08);
+  border:1px solid rgba(79,33,112,.06);text-align:center;
+}
+.trio-card .trio-name{font-size:1.1em;font-weight:700;color:#4F2170;margin-bottom:2px}
+.trio-card .trio-role{font-size:.8em;color:#888}
+.trio-line{
+  font-size:.95em;font-weight:600;color:#4F2170;
+  background:rgba(79,33,112,.08);border-radius:8px;
+  padding:8px 12px;margin-bottom:12px;text-align:center;
+}
+
+/* ══ ADMIN ══ */
+.admin-section{margin-bottom:16px}
+.admin-section h3{
+  color:#4F2170;font-size:1.05em;padding:8px 12px;margin-bottom:8px;
+  background:rgba(79,33,112,.08);border-radius:8px;
+}
+.admin-tool{
+  background:#fff;border-radius:10px;padding:14px;margin-bottom:8px;
+  box-shadow:0 1px 4px rgba(0,0,0,.06);border:1px solid rgba(79,33,112,.08);
+}
+.admin-tool h4{color:#3D3D3D;font-size:.95em;margin-bottom:10px;font-weight:700}
+.admin-tool label{display:block;font-size:.8em;color:#666;margin-bottom:3px;margin-top:8px}
+.admin-tool input{
+  width:100%;padding:10px 12px;border:1.5px solid #e0d6e8;border-radius:8px;
+  font-size:.95em;font-family:inherit;outline:none;
+}
+.admin-tool input:focus{border-color:#4F2170}
+.admin-footer{
+  position:sticky;bottom:0;
+  background:linear-gradient(to top,#f5f0fa 80%,transparent);
+  padding:16px 0 8px;display:flex;gap:10px;
+}
+.btn-save{
+  flex:1;padding:14px;border-radius:10px;
+  background:linear-gradient(135deg,#2e7d32,#43a047);
+  color:#fff;font-size:1em;font-weight:600;border:none;cursor:pointer;
+}
+.btn-save:active{transform:scale(.97)}
+.btn-quit{
+  flex:1;padding:14px;border-radius:10px;
+  background:rgba(165,35,35,.1);color:#A52323;
+  font-size:1em;font-weight:600;border:none;cursor:pointer;
+}
+.btn-quit:active{transform:scale(.97)}
+.toast{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:#2e7d32;color:#fff;padding:12px 24px;
+  border-radius:10px;font-size:.95em;font-weight:600;
+  box-shadow:0 4px 16px rgba(0,0,0,.2);z-index:200;display:none;
+}
+.toast.show{display:block;animation:fadeInOut 2s ease}
+@keyframes fadeInOut{0%{opacity:0;transform:translateX(-50%) translateY(10px)}10%{opacity:1;transform:translateX(-50%) translateY(0)}80%{opacity:1}100%{opacity:0}}
+</style>
+</head>
+<body ontouchstart="">
+
+<!-- ══════ HEADER ══════ -->
+<div class="hd">
+  <div class="hd-title">
+    <h1>Passeport de Formation</h1>
+    <p>Annuaire de validation des compétences</p>
+  </div>
+  <div class="hd-bar">
+    <div class="hd-badge" id="hdBadge">
+      <div class="dot"></div>
+      <span id="hdName"></span>
+    </div>
+    <div class="hd-icons">
+      <button onclick="openTrio()">&#128101;</button>
+      <button onclick="openAdmin()">&#9881;</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════ CONTENU ══════ -->
+<div class="ct">
+  <div id="v-home" class="view">
+    <div class="cards">
+      <button class="card" onclick="openList('qualite')"><h2 class="h-q">Qualité</h2></button>
+      <button class="card" onclick="openList('securite')"><h2 class="h-s">Sécurité</h2></button>
+      <button class="card" onclick="openList('machine')"><h2 class="h-m">Machine</h2></button>
+    </div>
+  </div>
+  <div id="v-list" class="view"></div>
+  <div id="v-contact" class="view"></div>
+  <div id="v-admin" class="view"></div>
+</div>
+
+<!-- ══════ MODAL : 1ère identification ══════ -->
+<div id="m-ident" class="overlay">
+  <div class="modal">
+    <h2>Identification</h2>
+    <label>Nom</label>
+    <input type="text" id="iNom" placeholder="Votre nom">
+    <label>Prénom</label>
+    <input type="text" id="iPrenom" placeholder="Votre prénom">
+    <label>Ligne de production</label>
+    <select id="iLigne">
+      <option value="">-- Choisissez --</option>
+      <option value="phenix1">Phenix 1</option>
+      <option value="phenix2">Phenix 2</option>
+      <option value="mini2">Mini 2</option>
+    </select>
+    <div id="iErr" class="err">Veuillez remplir tous les champs</div>
+    <button class="btn-main" onclick="saveFirstIdent()">Valider</button>
+  </div>
+</div>
+
+<!-- ══════ MODAL : choix de ligne (retour) ══════ -->
+<div id="m-ligne" class="overlay">
+  <div class="modal">
+    <div class="welcome" id="lWelcome"></div>
+    <label>Sur quelle ligne êtes-vous aujourd'hui ?</label>
+    <select id="lLigne">
+      <option value="">-- Choisissez --</option>
+      <option value="phenix1">Phenix 1</option>
+      <option value="phenix2">Phenix 2</option>
+      <option value="mini2">Mini 2</option>
+    </select>
+    <div id="lErr" class="err">Veuillez choisir une ligne</div>
+    <button class="btn-main" onclick="saveReturnLigne()">Valider</button>
+  </div>
+</div>
+
+<!-- ══════ MODAL : login admin ══════ -->
+<div id="m-login" class="overlay">
+  <div class="modal">
+    <h2>Administration</h2>
+    <input type="text" id="aUser" placeholder="Identifiant">
+    <input type="password" id="aPass" placeholder="Mot de passe">
+    <div id="aErr" class="err">Identifiant ou mot de passe incorrect</div>
+    <button class="btn-main" onclick="tryLogin()">Se connecter</button>
+    <button class="btn-cancel" onclick="closeModal('m-login')">Annuler</button>
+  </div>
+</div>
+
+<!-- ══════ MODAL : trio ══════ -->
+<div id="m-trio" class="overlay">
+  <div class="modal" id="trioBox"></div>
+</div>
+
+<!-- ══════ TOAST ══════ -->
+<div id="toast" class="toast">Modifications sauvegardées</div>
+
+<script>
+/*
+╔═══════════════════════════════════════════════════════════════════════════╗
+║              ZONE MODIFIABLE — IDENTIFIANTS ADMINISTRATEUR                ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+*/
+var ADMIN_USER = "admin";
+var ADMIN_PASS = "jussy2026";
+
+/*
+╔═══════════════════════════════════════════════════════════════════════════╗
+║              ZONE MODIFIABLE — TRIO PAR LIGNE                             ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+*/
+var TRIO = {
+  phenix1: {
+    ligne: "Phenix 1",
+    membres: [
+      {nom:"Didier NICOLAS", role:"Line Leader"},
+      {nom:"Chaymaa OURGAZ", role:"Ingénieur Sécurité"},
+      {nom:"Margaux CAPUTO", role:"Ingénieur Qualité"}
+    ]
+  },
+  phenix2: {
+    ligne: "Phenix 2",
+    membres: [
+      {nom:"Natacha CAPLAIN", role:"Line Leader"},
+      {nom:"Carole PICARD", role:"Ingénieur Sécurité"},
+      {nom:"Amir BEN YAGHLANE", role:"Ingénieur Qualité"},
+      {nom:"Tiffany BIJAK", role:""}
+    ]
+  },
+  mini2: {
+    ligne: "Mini 2",
+    membres: [
+      {nom:"Natacha CAPLAIN", role:"Line Leader"},
+      {nom:"Carole PICARD", role:"Ingénieur Sécurité"},
+      {nom:"Amir BEN YAGHLANE", role:"Ingénieur Qualité"},
+      {nom:"Tiffany BIJAK", role:""}
+    ]
+  }
+};
+
+/*
+╔═══════════════════════════════════════════════════════════════════════════╗
+║              ZONE MODIFIABLE — ANNUAIRE DES VALIDATEURS                   ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+*/
+var DEFAULT_DATA = {
+  qualite: [
+    {outil:"PRPO", nom:"", tel:"", score:"4"},
+    {outil:"Métrologie", nom:"", tel:"", score:"3"},
+    {outil:"Pré-investigation incident", nom:"", tel:"", score:"3"},
+    {outil:"Participation RCA", nom:"", tel:"", score:"2"}
+  ],
+  securite: [
+    {outil:"EPI", nom:"Carole Picard", tel:"Poste 167", score:"4"},
+    {outil:"BOS", nom:"Claire Catala", tel:"Poste 116", score:"4"},
+    {outil:"Loto", nom:"Claire Catala", tel:"Poste 116", score:"4"},
+    {outil:"Tag", nom:"TL / LL / Maintenance / HSE", tel:"", score:"3"},
+    {outil:"FPA / Fiche de Soins", nom:"Claire Catala", tel:"Poste 116", score:"3"},
+    {outil:"Participation RCA", nom:"Claire Catala", tel:"Poste 116", score:"2"},
+    {outil:"Participation MOC", nom:"Animateur Réunion", tel:"", score:"2"}
+  ],
+  machine: [
+    {outil:"CIL", nom:"Référent CIL", tel:"", score:"4"},
+    {outil:"DMS1", nom:"TL / Line Leader", tel:"", score:"3"},
+    {outil:"Auto-Maintenance", nom:"Maintenance", tel:"", score:"4"},
+    {outil:"Centerline", nom:"Oussama Kabil", tel:"", score:"3"},
+    {outil:"Mini RCA", nom:"", tel:"", score:"3"},
+    {outil:"Tag", nom:"TL / LL / Maintenance / HSE", tel:"", score:"3"},
+    {outil:"Participation BDA", nom:"Animateur Réunion", tel:"", score:"2"},
+    {outil:"Kaizen", nom:"", tel:"", score:""},
+    {outil:"One Point Lesson", nom:"", tel:"", score:"3"},
+    {outil:"Work Point Analysis", nom:"", tel:"", score:"3"},
+    {outil:"Rédaction Standard", nom:"", tel:"", score:"3"}
+  ]
+};
+
+/*
+╔═══════════════════════════════════════════════════════════════════════════╗
+║          ⛔ NE RIEN MODIFIER EN DESSOUS DE CETTE LIGNE ⛔                ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+*/
+
+/* ── Helpers ── */
+var currentLigne = null;
+
+function getUser(){
+  try{ var s=localStorage.getItem("pu"); return s?JSON.parse(s):null; }catch(e){return null;}
+}
+function getData(){
+  try{ var s=localStorage.getItem("pd"); return s?JSON.parse(s):JSON.parse(JSON.stringify(DEFAULT_DATA)); }catch(e){return JSON.parse(JSON.stringify(DEFAULT_DATA));}
+}
+function saveData(d){ localStorage.setItem("pd",JSON.stringify(d)); }
+
+function showModal(id){ document.getElementById(id).classList.add("show"); }
+function closeModal(id){ document.getElementById(id).classList.remove("show"); }
+
+function refreshBadge(){
+  var u=getUser();
+  var b=document.getElementById("hdBadge");
+  if(u && currentLigne){
+    document.getElementById("hdName").textContent=u.prenom+" "+u.nom;
+    b.style.display="flex";
+  } else {
+    b.style.display="none";
+  }
+}
+
+function showView(id){
+  var views=document.querySelectorAll(".view");
+  for(var i=0;i<views.length;i++) views[i].style.display="none";
+  document.getElementById(id).style.display="flex";
+  window.scrollTo(0,0);
+}
+
+/* ── Identification ── */
+function initApp(){
+  var u=getUser();
+  if(!u){
+    showModal("m-ident");
+  } else {
+    document.getElementById("lWelcome").textContent="Bonjour "+u.prenom+" !";
+    showModal("m-ligne");
+  }
+  refreshBadge();
+}
+
+function saveFirstIdent(){
+  var nom=document.getElementById("iNom").value.trim();
+  var prenom=document.getElementById("iPrenom").value.trim();
+  var ligne=document.getElementById("iLigne").value;
+  if(!nom||!prenom||!ligne){
+    document.getElementById("iErr").style.display="block";
+    return;
+  }
+  document.getElementById("iErr").style.display="none";
+  localStorage.setItem("pu",JSON.stringify({nom:nom,prenom:prenom}));
+  currentLigne=ligne;
+  closeModal("m-ident");
+  refreshBadge();
+}
+
+function saveReturnLigne(){
+  var ligne=document.getElementById("lLigne").value;
+  if(!ligne){
+    document.getElementById("lErr").style.display="block";
+    return;
+  }
+  document.getElementById("lErr").style.display="none";
+  currentLigne=ligne;
+  closeModal("m-ligne");
+  refreshBadge();
+}
+
+function resetProfile(){
+  localStorage.removeItem("pu");
+  currentLigne=null;
+  closeModal("m-trio");
+  document.getElementById("iNom").value="";
+  document.getElementById("iPrenom").value="";
+  document.getElementById("iLigne").value="";
+  document.getElementById("iErr").style.display="none";
+  refreshBadge();
+  showModal("m-ident");
+}
+
+/* ── Trio ── */
+function openTrio(){
+  var u=getUser();
+  if(!u||!currentLigne){ initApp(); return; }
+  var t=TRIO[currentLigne];
+  if(!t) return;
+  var h='<h2>Mon Trio</h2>';
+  h+='<div class="trio-line">Ligne : '+t.ligne+'</div>';
+  for(var i=0;i<t.membres.length;i++){
+    var m=t.membres[i];
+    h+='<div class="trio-card">';
+    h+='<div class="trio-name">'+m.nom+'</div>';
+    if(m.role) h+='<div class="trio-role">'+m.role+'</div>';
+    h+='</div>';
+  }
+  h+='<button class="btn-reset" onclick="resetProfile()">Changer de profil</button>';
+  h+='<button class="btn-cancel" onclick="closeModal(\'m-trio\')">Fermer</button>';
+  document.getElementById("trioBox").innerHTML=h;
+  showModal("m-trio");
+}
+
+/* ── Sections ── */
+function openList(key){
+  var data=getData();
+  var items=data[key];
+  var c=document.getElementById("v-list");
+  var h='<button class="back" onclick="showView(\'v-home\')">&larr; Retour</button><div class="page-inner">';
+  for(var i=0;i<items.length;i++){
+    var o=items[i];
+    var sc=o.score?'<span class="sc">Cible : '+o.score+'</span>':'';
+    h+='<button class="tool" onclick="openContact(\''+key+'\','+i+')"><h2>'+o.outil+'</h2><div>'+sc+'<span class="arr">&rsaquo;</span></div></button>';
+  }
+  h+='</div>';
+  c.innerHTML=h;
+  showView("v-list");
+}
+
+function openContact(key,idx){
+  var data=getData();
+  var o=data[key][idx];
+  var n=o.nom||"Validateur à définir";
+  var t=o.tel||"Téléphone à compléter";
+  var ini=o.nom?o.nom.split(" ").map(function(w){return w.charAt(0)}).join("").substring(0,2).toUpperCase():"?";
+  var nC=o.nom?"nm":"nm tbd";
+  var tC=o.tel?"ph":"ph tbd";
+  var sH=o.score?'<div class="scr">Score cible : <b>'+o.score+'</b></div>':'';
+  var c=document.getElementById("v-contact");
+  c.innerHTML='<button class="back" onclick="openList(\''+key+'\')">&larr; Retour</button>'
+    +'<div class="contact-wrap"><div class="contact">'
+    +'<div class="av">'+ini+'</div>'
+    +'<div class="'+nC+'">'+n+'</div>'
+    +'<div class="'+tC+'">'+t+'</div>'
+    +sH+'</div></div>';
+  showView("v-contact");
+}
+
+/* ── Admin ── */
+function openAdmin(){
+  document.getElementById("aUser").value="";
+  document.getElementById("aPass").value="";
+  document.getElementById("aErr").style.display="none";
+  showModal("m-login");
+}
+
+function tryLogin(){
+  var u=document.getElementById("aUser").value;
+  var p=document.getElementById("aPass").value;
+  if(u===ADMIN_USER&&p===ADMIN_PASS){
+    closeModal("m-login");
+    buildAdmin();
+  } else {
+    document.getElementById("aErr").style.display="block";
+  }
+}
+
+function buildAdmin(){
+  var data=getData();
+  var c=document.getElementById("v-admin");
+  var h='<button class="back" onclick="showView(\'v-home\')">&larr; Retour</button>';
+  var secs=[{key:"qualite",titre:"Qualité"},{key:"securite",titre:"Sécurité"},{key:"machine",titre:"Machine"}];
+  for(var s=0;s<secs.length;s++){
+    var sec=secs[s]; var items=data[sec.key];
+    h+='<div class="admin-section"><h3>'+sec.titre+'</h3>';
+    for(var i=0;i<items.length;i++){
+      var o=items[i]; var id=sec.key+"_"+i;
+      h+='<div class="admin-tool">';
+      h+='<h4>'+o.outil+'</h4>';
+      h+='<label>Nom du validateur</label>';
+      h+='<input type="text" id="n_'+id+'" value="'+(o.nom||"")+'" placeholder="Nom du validateur">';
+      h+='<label>Téléphone / Poste</label>';
+      h+='<input type="text" id="t_'+id+'" value="'+(o.tel||"")+'" placeholder="Téléphone ou poste">';
+      h+='<label>Score cible</label>';
+      h+='<input type="text" id="s_'+id+'" value="'+(o.score||"")+'" placeholder="Score cible">';
+      h+='</div>';
+    }
+    h+='</div>';
+  }
+  h+='<div class="admin-footer">';
+  h+='<button class="btn-save" onclick="saveAdmin()">Sauvegarder</button>';
+  h+='<button class="btn-quit" onclick="showView(\'v-home\')">Quitter</button>';
+  h+='</div>';
+  c.innerHTML=h;
+  showView("v-admin");
+}
+
+function saveAdmin(){
+  var data=getData();
+  var keys=["qualite","securite","machine"];
+  for(var s=0;s<keys.length;s++){
+    var key=keys[s]; var items=data[key];
+    for(var i=0;i<items.length;i++){
+      var id=key+"_"+i;
+      items[i].nom=document.getElementById("n_"+id).value.trim();
+      items[i].tel=document.getElementById("t_"+id).value.trim();
+      items[i].score=document.getElementById("s_"+id).value.trim();
+    }
+  }
+  saveData(data);
+  var toast=document.getElementById("toast");
+  toast.classList.remove("show");
+  void toast.offsetWidth;
+  toast.classList.add("show");
+  setTimeout(function(){toast.classList.remove("show");},2000);
+}
+
+/* ── Lancement ── */
+initApp();
+</script>
+</body>
+</html>
